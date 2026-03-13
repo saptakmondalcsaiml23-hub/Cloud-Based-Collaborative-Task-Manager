@@ -1,0 +1,34 @@
+databases:
+  - name: collaborative-task-db
+    databaseName: collaborative_task_manager
+    user: collaborative_task_manager
+    plan: free
+
+services:
+  - type: web
+    name: collaborative-task-api
+    runtime: node
+    rootDir: .
+    buildCommand: npm install && npm run build --workspace api
+    startCommand: npm run db:migrate:prod --workspace api && npm run start --workspace api
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: collaborative-task-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        value: https://collaborative-task-web.onrender.com
+
+  - type: web
+    name: collaborative-task-web
+    runtime: node
+    rootDir: .
+    buildCommand: npm install && npm run build --workspace web
+    startCommand: npm run start --workspace web
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        value: https://collaborative-task-api.onrender.com/api
+      - key: NEXT_PUBLIC_SOCKET_URL
+        value: https://collaborative-task-api.onrender.com

@@ -1,0 +1,18 @@
+{
+  "name": "cloud-based-collaborative-task-manager",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace api\" \"npm run dev --workspace web\"",
+    "build": "npm run build --workspace api && npm run build --workspace web",
+    "start": "concurrently \"npm run start --workspace api\" \"npm run start --workspace web\"",
+    "db:migrate": "npm run db:migrate --workspace api",
+    "db:migrate:prod": "npm run db:migrate:prod --workspace api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
